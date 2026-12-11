@@ -18,9 +18,9 @@
 
 | Program | Input | Expected | Got |
 |---|---|---|---|
-| hello.py | `  Ada  ` | `Hello, Ada!` |  |
-| hello.py | (just press Enter) | `Hello, stranger!` |  |
-| hello.py | (only spaces) | `Hello, stranger!` |  |
+| hello.py | `  Ada  ` | `Hello, Ada!` |`Hello, Ada!`|
+| hello.py | (just press Enter) | `Hello, stranger!` |`Hello, stranger!`|
+| hello.py | (only spaces) | `Hello, stranger!` |`Hello, stranger!`|
 
 ### `gate.py`
 | Program | Input | Expected | Got |
