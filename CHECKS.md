@@ -31,3 +31,16 @@
 | gate.py | GATE_PASSWORD not set, username = `admin`, password (just press Enter) |`gate is not configured`||
 | gate.py | GATE_PASSWORD = (nothing), username = `admin`, password (just press Enter)  |`gate is not configured`||
 | gate.py | GATE_PASSWORD = `example-only-1`, username (just press Enter), password (just press Enter)  |`access denied`||
+
+
+## Step 5. Wrong Way
+| Program | Input | Expected | Got |
+|---|---|---|---|
+| gate.py | username = `admin`, password = `not-a-real-password` |`access granted`||
+| gate.py | username = `admin`, password = `hello` |`access denied`||
+| gate.py | username = `hello`, password = `not-a-real-password` |`access denied`||
+| gate.py | username = `Admin`, password = `not-a-real-password` |`access denied`||
+| gate.py | username = `admin`, password = `Not-a-real-password` |`access denied`||
+| gate.py | username = `admin`, password = `not-a-real-password ` (with one space after it) |`access denied`||
+| gate.py | username = `admin`, password (just press Enter) | `access denied` ||
+| gate.py | username (just press Enter), password (just press Enter) | `access denied` ||
