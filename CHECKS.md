@@ -9,8 +9,8 @@
 ### `gate.py`
 | Program | Input | Expected | Got |
 |---|---|---|---|
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `example-only-1` |`access granted`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `hello` |`access denied`||
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `example-only-1` |`access granted`|`access granted`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `hello` |`access denied`|`access denied`|
 
 
 ## Section 2. Awkward Inputs
@@ -25,23 +25,23 @@
 ### `gate.py`
 | Program | Input | Expected | Got |
 |---|---|---|---|
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `Admin`, password = `example-only-1` |`access denied`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `example-only-1 ` (with one space after it) |`access denied`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `not-a-real-password` |`access denied`||
-| gate.py | GATE_PASSWORD not set, username = `admin`, password (just press Enter) |`gate is not configured`||
-| gate.py | GATE_PASSWORD set to nothing, username = `admin`, password (just press Enter)  |`gate is not configured`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username (just press Enter), password (just press Enter)  |`access denied`||
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `Admin`, password = `example-only-1` |`access denied`|`access denied`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `example-only-1 ` (with one space after it) |`access denied`|`access denied`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `not-a-real-password` |`access denied`|`access denied`|
+| gate.py | GATE_PASSWORD not set, username = `admin`, password (just press Enter) |`gate is not configured`|`gate is not configured`|
+| gate.py | GATE_PASSWORD set to nothing, username = `admin`, password (just press Enter)  |`gate is not configured`|`gate is not configured`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username (just press Enter), password (just press Enter)  |`access denied`|`access denied`|
 
 
 ## Step 6. Right Way
 | Program | Input | Expected | Got |
 |---|---|---|---|
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `example-only-1` |`access granted`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `hello` |`access denied`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `Admin`, password = `example-only-1` |`access denied`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `example-only-1 ` (with one space after it) |`access denied`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `not-a-real-password` |`access denied`||
-| gate.py | GATE_PASSWORD not set, username = `admin`, password (just press Enter) |`gate is not configured`||
-| gate.py | GATE_PASSWORD set to nothing, username = `admin`, password (just press Enter)  |`gate is not configured`||
-| gate.py | GATE_PASSWORD set to nothing, username = `admin`, password = `example-only-1` |`gate is not configured`||
-| gate.py | GATE_PASSWORD = `example-only-1`, username (just press Enter), password (just press Enter)  |`access denied`||
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `example-only-1` |`access granted`|`access granted`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `hello` |`access denied`|`access denied`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `Admin`, password = `example-only-1` |`access denied`|`access denied`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `example-only-1 ` (with one space after it) |`access denied`|`access denied`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username = `admin`, password = `not-a-real-password` |`access denied`|`access denied`|
+| gate.py | GATE_PASSWORD not set (use python gate.py), username = `admin`, password (just press Enter) |`gate is not configured`|`gate is not configured`|
+| gate.py | GATE_PASSWORD set to nothing (use GATE_PASSWORD=), username = `admin`, password (just press Enter)  |`gate is not configured`|`gate is not configured`|
+| gate.py | GATE_PASSWORD set to nothing (use GATE_PASSWORD=), username = `admin`, password = `example-only-1` |`gate is not configured`|`gate is not configured`|
+| gate.py | GATE_PASSWORD = `example-only-1`, username (just press Enter), password (just press Enter)  |`access denied`|`access denied`|
