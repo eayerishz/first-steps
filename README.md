@@ -140,16 +140,21 @@ print("Welcome to the admin panel.")
 2. There are two problems. One lets anyone in. The other is the mistake you
    made on purpose in step 5. Which lines, and why?
 
-   Answer: The `if password == "letmein":` which lets anyone in, and it has a hard coded password that can be seen in the git history, once pushed and made it public. The `print("Welcome to the admin panel.")` it is not aligned in `print("Password accepted.")`, that is why when I enter wrong password it will show me the `"Welcome to the admin panel".` The `password = input("Password: ")` making the `if password == "letmein":` true because a character was still typed on it.
+   Answer:
+   
+   Problem 1: The `if password == "letmein":` which lets anyone in and it has a hard coded password that can be seen in the git history, once pushed and made it public. 
+   
+   Problem 2: The `print("Welcome to the admin panel.")` it is not aligned in `print("Password accepted.")`, that is why when I enter wrong password it will show me the `"Welcome to the admin panel".` The `password = input("Password: ")` making the `if password == "letmein":` true because a character was still typed on it.
 3. What would an attacker have to do to get in?
 
-    Answer: The attacker will use the `git log -p` after I pushed and make the repository public. The attacker can look for the hard coded password. The attacker can just put characters, any password, even space, or by pressing Enter, and can still access the admin panel.
+    Answer: The attacker will press Enter, and can still access the admin panel.
+    
 4. Write the two `CHECKS.md` rows that would have caught the first problem.
 
     | Program | Input | Expected | Got |
     |---|---|---|---|
     | admin.py | password = `letmein` | `Password accepted.` and `Welcome to the admin panel.` | `Password accepted.` and `Welcome to the admin panel.` |
-    | admin.py | password = `hello` | `Welcome to the admin panel.` | `Welcome to the admin panel.` |
+    | admin.py | password = `hello` |  | |
 
 ## Limitations
 * This project only follows the rules written on the Week 1, by creating `hello.py`, `gate.py`, and `CHECKS.md`. 
