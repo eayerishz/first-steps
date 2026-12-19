@@ -47,6 +47,7 @@
 | gate.py | GATE_PASSWORD = `example-only-1`, username (just press Enter), password (just press Enter)  |`access denied`|`access denied`|
 | gate.py (without the rule) | GATE_PASSWORD not set (use python gate.py), username = `admin`, password (just press Enter) | `gate is not configured` | `access granted` |
 
+
 ## Section 4. Find the insecure thing
 ### `admin.py`
 | Program | Input | Expected | Got |
