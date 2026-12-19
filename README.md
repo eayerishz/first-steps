@@ -5,6 +5,7 @@
 | `hello.py` | A program greets you. Asks for a name and prints `Hello, <name>!`. Spaces around the name are ignored. If nothing is left, the name is `stranger`. |
 | `gate.py` | A login gate. The username must be exactly `admin` and password must match the exact `GATE_PASSWORD` environment variable, will print `access granted`. If the `GATE_PASSWORD` is not set or set to nothing no one should access even whatever is typed, and prints `gate is not configured`. Anything else should print `access denied` |
 | `CHECKS.md` | Every check: input, expected output, and what I got. That is written based on the rules of the week, which were the runs of `hello.py` and `gate.py` output written before and after the code. |
+| `admin.py` | A small admin code, it is given and not fixed. With the right password it prints `Password accepted.` and `Welcome to the admin panel.`, with a wrong one it prints `Welcome to the admin panel.`. It is insecure on purpose: see "Find the insecure thing". |
 
 ## How to run?
 
@@ -37,6 +38,9 @@ For running `gate.py`: Not set `GATE_PASSWORD` environment variable, use this co
 
     $ python gate.py
 
+For running `admin.py`: Use this command.
+
+    $ python admin.py
 
 ## What went wrong during setup, and how I fixed it.
 
@@ -120,9 +124,9 @@ Answer: Everyone who can access or clone my repository, since the day I push it 
 
 **What would you do about it? Deleting the file or the commit is not the answer. Say the one step that actually makes a leaked password safe.**
 
-Answer: Change the password and clean my repository using `git-filter-repo`.
+Answer: Change the password.
 
-## Find the insecure thing
+## Find the insecure thing.
 Someone wrote this to protect an admin page:
 
 ```python
@@ -137,27 +141,90 @@ print("Welcome to the admin panel.")
    first, then run it.
    
    Answer: When the password is right it prints "Password accepted." and let anyone who tries to go on the admin panel, which shows "Welcome to the admin panel". Even when the password is wrong, it still lets anyone in who tries to enter the admin panel. It doesn't show the "Password accepted", but it directs to the admin panel and shows "Welcome to the admin panel".
+
 2. There are two problems. One lets anyone in. The other is the mistake you
    made on purpose in step 5. Which lines, and why?
 
    Answer:
    
-   Problem 1: The `if password == "letmein":` which lets anyone in and it has a hard coded password that can be seen in the git history, once pushed and made it public. 
+   Problem 1: The `print("Welcome to the admin panel.")` is not aligned in `print("Password accepted.")`, that is why when I enter wrong password it will show me the `"Welcome to the admin panel".`
    
-   Problem 2: The `print("Welcome to the admin panel.")` it is not aligned in `print("Password accepted.")`, that is why when I enter wrong password it will show me the `"Welcome to the admin panel".` The `password = input("Password: ")` making the `if password == "letmein":` true because a character was still typed on it.
+   Problem 2: The `if password == "letmein":` has a hard coded password that can be seen in the git history, once pushed and made it public.
+
 3. What would an attacker have to do to get in?
 
-    Answer: The attacker will press Enter, and can still access the admin panel.
-    
+    Answer: The attacker will just press Enter, and can still access the admin panel.
+
 4. Write the two `CHECKS.md` rows that would have caught the first problem.
 
     | Program | Input | Expected | Got |
     |---|---|---|---|
     | admin.py | password = `letmein` | `Password accepted.` and `Welcome to the admin panel.` | `Password accepted.` and `Welcome to the admin panel.` |
-    | admin.py | password = `hello` |  | |
+    | admin.py | password = `hello` | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
+    | admin.py | password (just press enter) | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
+    | admin.py | password (spaces only) | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
+
+## Question on Step 6.
+**What would this version do without the `gate is not configured` rule, if someone forgot to set the variable and pressed Enter at the password prompt?**
+
+Answer: Without the rule, if `GATE_PASSWORD` is not set and someone types `admin` and then presses Enter as password without typing anything, the result is `access granted`, because `expected_password` holds an empty string, the typed password is an empty string too, which will make username and password both true.
+
+| Program | Input | Expected | Got |
+|---|---|---|---|
+| gate.py (without the rule) | GATE_PASSWORD not set, username = `admin`, password (just press Enter) | `gate is not configured` | `access granted` |
+
+## Defense, in writing, for hello.py and gate.py.
+### `hello.py`
+```python
+if name := name.strip():
+```
+a) Which check fails if this line is wrong?
+
+Answer: If `.strip()` were missing, the Ada with spaces before and after will print spaces before and after her name, which will look like this `"Hello,   Ada  !"`. Pressing spaces will print only spaces, that looks like this `"Hello,    !"`.
+
+| Program | Input | Expected | Got |
+|---|---|---|---|
+| hello.py | `  Ada  ` | `Hello, Ada!` |`Hello, Ada!`|
+| hello.py | (only spaces) | `Hello, stranger!` |`Hello, stranger!`|
+
+b) What does it do on empty input?
+
+Answer: When I press Enter, `input()` returns an empty string `""`, and `.strip()` leaves it as `""`. The `:=` saves that value in `name` and tests it at the same time. An empty string counts as false, so the `if` doesn't run, then `else` prints `"Hello, stranger!"`.
+
+c) Is the README about it still true?
+
+Answer: Yes, because it is written on README that spaces around the name are ignored, which is why the `.strip()` exist.
+
+
+### `gate.py`
+```python
+if not expected_password:
+```
+a) Which check fails if this line is wrong?
+
+Answer: If this line fails, it will not print `"gate is not configured"`. The `GATE_PASSWORD=` will print `access granted`, since the `GATE_PASSWORD` is not set and not equal to the `expected_password`. It will read nothing and prints access denied. If pressing the Enter only it will print `access granted` and making the `""` true.
+
+| Program | Input | Expected | Got |
+|---|---|---|---|
+| gate.py | GATE_PASSWORD not set (use python gate.py), username = `admin`, password (just press Enter) |`gate is not configured`|`gate is not configured`|
+| gate.py | GATE_PASSWORD set to nothing (use GATE_PASSWORD=), username = `admin`, password (just press Enter)  |`gate is not configured`|`gate is not configured`|
+
+b) What does it do on empty input?
+
+Answer: If `GATE_PASSWORD` is not set, the `os.environ.get("GATE_PASSWORD", "")` returns to `""` because it has nothing `GATE_PASSWORD=` returns, also to `""` cause nothing in it. So the `expected_password` is an empty string and will be false, the `not` making it true. If the `if` runs, `gate is not configured` will print, and `elif` and `else` will run. 
+
+c) Is the README about it still true?
+
+Answer: Yes, because if the  `GATE_PASSWORD` is not set or nothing, no one can enter the login gate. It will show `gate is not configured`. An exact username and password with a set `GATE_PASSWORD` can enter, if wrong then `access denied`.
+
+
+Explain what := does.
+
+Answer: `:=` stores a value and returning or giving back the value inside the `if`.
 
 ## Limitations
 * This project only follows the rules written on the Week 1, by creating `hello.py`, `gate.py`, and `CHECKS.md`. 
+* This project's password is saved on my shell history. Using Git Bash, it saves the commands and password inputed on it. A real system would keep it in a safe file.
 
 ## AI use
 * Claude - It explained concepts, gave hints, reviewed my code and my checks, guided me step by step, and helped organize my notes into this README. 
