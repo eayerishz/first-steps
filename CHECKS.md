@@ -45,3 +45,4 @@
 | gate.py | GATE_PASSWORD set to nothing (use GATE_PASSWORD=), username = `admin`, password (just press Enter)  |`gate is not configured`|`gate is not configured`|
 | gate.py | GATE_PASSWORD set to nothing (use GATE_PASSWORD=), username = `admin`, password = `example-only-1` |`gate is not configured`|`gate is not configured`|
 | gate.py | GATE_PASSWORD = `example-only-1`, username (just press Enter), password (just press Enter)  |`access denied`|`access denied`|
+| gate.py (without the rule) | GATE_PASSWORD not set, username = `admin`, password (just press Enter) | `gate is not configured` | `access granted` |
