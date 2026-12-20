@@ -147,7 +147,7 @@ print("Welcome to the admin panel.")
 
    Answer:
    
-   Problem 1: The `print("Welcome to the admin panel.")` is not aligned in `print("Password accepted.")`, that is why when I enter wrong password it will show me the `"Welcome to the admin panel".`
+   Problem 1: The `print("Welcome to the admin panel.")` is not indented, that is why when I enter wrong password it will show me the `"Welcome to the admin panel".`
    
    Problem 2: The `if password == "letmein":` has a hard coded password that can be seen in the git history, once pushed and made it public.
 
@@ -161,8 +161,6 @@ print("Welcome to the admin panel.")
     |---|---|---|---|
     | admin.py | password = `letmein` | `Password accepted.` and `Welcome to the admin panel.` | `Password accepted.` and `Welcome to the admin panel.` |
     | admin.py | password = `hello` | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
-    | admin.py | password (just press enter) | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
-    | admin.py | password (spaces only) | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
 
 ## Question on Step 6.
 **What would this version do without the `gate is not configured` rule, if someone forgot to set the variable and pressed Enter at the password prompt?**
@@ -202,29 +200,30 @@ if not expected_password:
 ```
 a) Which check fails if this line is wrong?
 
-Answer: If this line fails, it will not print `"gate is not configured"`. The `GATE_PASSWORD=` will print `access granted`, since the `GATE_PASSWORD` is not set and not equal to the `expected_password`. It will read nothing and prints access denied. If pressing the Enter only it will print `access granted` and making the `""` true.
+Answer: If this line is wrong, `gate is not configured` never prints. `GATE_PASSWORD` not set with right username and press Enter for password will print `access granted`. `GATE_PASSWORD` set to nothing with right username and press Enter as password prints `access granted`. `GATE_PASSWORD` set to nothing with right username and pasword prints `access denied`. This is the wrong message, because the gate is not configured and should say `gate is not configured`.
 
 | Program | Input | Expected | Got |
 |---|---|---|---|
 | gate.py | GATE_PASSWORD not set (use python gate.py), username = `admin`, password (just press Enter) |`gate is not configured`|`gate is not configured`|
 | gate.py | GATE_PASSWORD set to nothing (use GATE_PASSWORD=), username = `admin`, password (just press Enter)  |`gate is not configured`|`gate is not configured`|
+| gate.py | GATE_PASSWORD set to nothing (use GATE_PASSWORD=), username = `admin`, password = `example-only-1` |`gate is not configured`|`gate is not configured`|
 
 b) What does it do on empty input?
 
-Answer: If `GATE_PASSWORD` is not set, the `os.environ.get("GATE_PASSWORD", "")` returns to `""` because it has nothing `GATE_PASSWORD=` returns, also to `""` cause nothing in it. So the `expected_password` is an empty string and will be false, the `not` making it true. If the `if` runs, `gate is not configured` will print, and `elif` and `else` will run. 
+Answer: If `GATE_PASSWORD` is not set, `os.environ.get("GATE_PASSWORD", "")` returns `""`. If `GATE_PASSWORD=` is set to nothing, it returns to `""`, because the value is empty. So `expected_password` is an empty string, which counts as false, and `not` turns it into true.
 
 c) Is the README about it still true?
 
-Answer: Yes, because if the  `GATE_PASSWORD` is not set or nothing, no one can enter the login gate. It will show `gate is not configured`. An exact username and password with a set `GATE_PASSWORD` can enter, if wrong then `access denied`.
+Answer: Yes. If `GATE_PASSWORD` is not set or is set to nothing, nobody can get in, and it prints `gate is not configured`. If it is set, the username must be exactly `admin` and the password exactly the value of `GATE_PASSWORD` to print `access granted`. Anything else prints `access denied`.
 
 
 Explain what := does.
 
-Answer: `:=` stores a value and returning or giving back the value inside the `if`.
+Answer: `:=` saves a value in a variable and gives the same value back, so the `if` can test it right away.
 
 ## Limitations
 * This project only follows the rules written on the Week 1, by creating `hello.py`, `gate.py`, and `CHECKS.md`. 
-* This project's password is saved on my shell history. Using Git Bash, it saves the commands and password inputed on it. A real system would keep it in a safe file.
+* This project's password is saved in my shell history. Using Git Bash, it saves the commands and password inputed on it.
 
 ## AI use
 * Claude - It explained concepts, gave hints, reviewed my code and my checks, guided me step by step, and helped organize my notes into this README. 
