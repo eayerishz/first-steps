@@ -52,7 +52,7 @@
 ### `admin.py`
 | Program | Input | Expected | Got |
 |---|---|---|---|
-| admin.py | password = `letmein` | `Password accepted.` and `Welcome to the admin panel.` | |
-| admin.py | password = `hello` | no `Password accepted.` and no `Welcome to the admin panel.` | |
-| admin.py | password (just press enter) | no `Password accepted.` and no `Welcome to the admin panel.` | |
-| admin.py | password (spaces only) | no `Password accepted.` and no `Welcome to the admin panel.` | |
+| admin.py | password = `letmein` | `Password accepted.` and `Welcome to the admin panel.` | `Password accepted.` and `Welcome to the admin panel.` |
+| admin.py | password = `hello` | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
+| admin.py | password (just press enter) | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
+| admin.py | password (spaces only) | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
