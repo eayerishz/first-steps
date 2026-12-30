@@ -159,7 +159,7 @@ print("Welcome to the admin panel.")
 
     | Program | Input | Expected | Got |
     |---|---|---|---|
-    | admin.py | password = `letmein` | `Password accepted.` and `Welcome to the admin panel.` | `Password accepted.` and `Welcome to the admin panel.` |
+    | admin.py | password (just press enter) | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
     | admin.py | password = `hello` | no `Password accepted.` and no `Welcome to the admin panel.` | `Welcome to the admin panel.` |
 
 ## Question on Step 6.
@@ -223,7 +223,7 @@ Answer: `:=` saves a value in a variable and gives the same value back, so the `
 
 ## Limitations
 * This project only follows the rules written on the Week 1, by creating `hello.py`, `gate.py`, and `CHECKS.md`. 
-* This project's password is saved in my shell history. Git History saves the commands and password inputed on it.
+* This project's password is saved in my shell history. Git Bash History saves the commands and password inputed on it.
 
 ## AI use
 * Claude - It explained concepts, gave hints, reviewed my code and my checks, guided me step by step, and helped organize my notes into this README. 
